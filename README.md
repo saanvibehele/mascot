@@ -1,74 +1,231 @@
-Problem Statement
 
-How might we design an AI-powered agent for the paints and coatings industry that automatically curates and delivers timely and project-driven company insights - sourced from financial data, construction activity, tenders, news, and social signals to sales representatives before client meetings, so they can identify paint demand opportunities, tailor product recommendations (e.g., decorative, waterproofing, industrial coatings), and significantly reduce manual research time while increasing sales rates?
+# Mascot.ai — B2B Sales Intelligence Platform
 
-Who are your customers?
-The primary user of MASCoT is the sales representative employed by a paint manufacturer or distributor.
-
-Key Differentiator vs. All Competitors
-Every existing tool is industry-agnostic. MASCoT is the only solution purpose-built for the paint industry, delivering paint-specific signals (construction permits, OEM (Original Equipment Manufacturer) schedules, anti-corrosion regulation updates) with an authentic, verified paint sales lifecycle fed directly to the agent, giving minimum hallucination and maximum relevance.
-
-Customer Value Proposition (CVP)
-
-"For sales representatives of paint companies who want to identify and qualify the right clients before every meeting, MASCoT is a paint-industry-specific market scanning and lead discovery agent that helps them walk in confident and close deals faster by automating prospect research, financial analysis, and personalized outreach, we are exclusively focused on the paint industry, delivering pre-filtered, contextualized, and actionable insights."
-
-Jobs-to-Be-Done (JTBD) Framework
-Applying Clayton Christensen's JTBD model: "I hire MASCoT to...", the three job dimensions a paint sales rep is fulfilling:
-
-Functional Jobs
-Identify suitable market for product reach out
-Detect early project signals
-Identify companies likely to need paints
-Track client financial & order history
-Prioritize and score leads
-Generate prospect insight reports
-Automate cold outreach to leads
-Map clients need to right product
-Emotional Jobs
-Feel confident before meetings
-Avoid embarrassment from poor targeting
-Reduce anxiety of manual research
-Feel in control of their pipeline
-Sense of professionalism vs peers
-Social Jobs
-Appear prepared and credible to clients
-Be seen as top performer by management
-Build reputation with large accounts
-Demonstrate data-driven selling approach
-
-Features:
-Industry-level market scanning for paint leads
-Automated company insights report per prospect
-No manual research across multiple sources
-Aggregates financial, news, and social media signals
-Single summarized report per prospect
+An AI-powered, full-stack sales intelligence platform that autonomously discovers high-value B2B prospects, conducts multi-dimensional company research, and generates hyper-personalized sales strategies. Built using React, FastAPI, LangGraph, and Google Gemini.
 
 ---
 
-Here is the data, and the good sources for each of them. You may add more sources which you think will be useful
+## Features
 
-also you may add more data required from our mock data in `mockOpportunity.ts`
+- **Autonomous Prospect Discovery:** An AI-powered Market Researcher Agent analyzes the product catalog, identifies target industries, discovers 5 high-potential B2B companies, and ranks them based on AI-generated scores.
+- **Multi-Agent Research System:** Uses LangGraph to execute 5 specialized research agents in parallel:
+  - Company Research Agent – Collects company profiles, projects, and key decision makers.
+  - Financial Research Agent – Extracts revenue, profits, capital expenditure, and investment information.
+  - News Research Agent – Tracks expansions, acquisitions, partnerships, and upcoming projects.
+  - Social Research Agent – Analyzes customer sentiment, reviews, and public perception.
+  - Procurement Research Agent – Identifies procurement patterns, government tenders, and previous contracts.
+- **AI-Generated Sales Strategies:** Combines research from all 5 agents into structured opportunity briefs containing personalized pitch strategies, selling points, and actionable sales signals.
+- **Key Decision Maker Identification:** Highlights important executives, C-suite leaders, and procurement decision makers within target organizations.
+- **Upcoming Project Insights:** Identifies potential business opportunities through company expansion plans, infrastructure projects, and investment activities.
+- **Financial Intelligence:** Integrates financial data from sources such as Yahoo Finance, NSE/BSE, and public financial reports.
+- **Intelligent File-Based Caching:** Stores prospect lists and company research results as JSON files to minimize redundant AI calls and improve response times.
+- **Interactive Dashboard:** Provides KPI cards, top opportunities, market intelligence, alerts, company profiles, and detailed opportunity views.
 
-Data
-Source
+---
 
-Latest News
-News channels :
+## Tech Stack
 
-Company Financials
-MO Corporate Affairs, NSE, BSE, Audit firm reports (PWC, BCG)
+| Tool / Library | Purpose |
+|----------------|---------|
+| React 18 | Frontend library for building the interactive dashboard |
+| Vite | Frontend development server and build tool |
+| TypeScript | Type-safe frontend development |
+| Python 3.12 | Backend development |
+| FastAPI | REST API backend for serving prospects and opportunity insights |
+| Uvicorn | ASGI server for running the FastAPI application |
+| Pydantic v2 | Data validation and structured AI response schemas |
+| LangGraph | Orchestration of the multi-agent research workflow |
+| LangChain | LLM integration and prompt management |
+| Google Gemini 1.5 Flash | LLM for prospect discovery, research, and sales strategy generation |
+| DuckDuckGo Search | Web search for company and market intelligence |
+| yFinance | Financial data retrieval |
+| feedparser | Google News RSS feed processing |
+| requests | HTTP requests to external data sources |
+| python-dotenv | Environment variable and API key management |
+| JSON File Cache | Persistent storage of generated prospect and opportunity data |
 
-Previous Contracts the company built
-RERA, Gov tender portals, gem
+---
 
-Latest Update
-Their own website (if exists),
-DGFT (Directorate General of Foreign Trade) data, Volza, Zauba trade data
+## Setup Instructions
 
-Company Names
-PaintIndia
+### 1. Clone the Repository
 
-Product launch, latest news, customer, competitor
-Twitter sensitivity analysis
+```bash
+git clone <repository-url>
+cd Mascot.ai
+```
 
-Location of industry/office
+### 2. Set Up a Python Environment
+
+Navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate the environment:
+
+**Windows:**
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS:**
+```bash
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+Install the required Python packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+Navigate to the frontend directory and install Node.js dependencies:
+
+```bash
+cd ../frontend
+npm install
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env` file in the backend directory:
+
+```env
+USE_GEMINI=true
+GOOGLE_API_KEY=your_google_gemini_api_key
+```
+
+Replace the placeholder with your actual Google Gemini API key.
+
+---
+
+## Run the App
+
+The application consists of two independently running services: the FastAPI backend and the React frontend.
+
+### 1. Start the Backend
+
+Navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Activate your virtual environment if it is not already active.
+
+Start the FastAPI server:
+
+```bash
+uvicorn main:app --reload
+```
+
+The backend API will be available at:
+
+```text
+http://127.0.0.1:8000
+```
+
+FastAPI interactive API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### 2. Start the Frontend
+
+Open a new terminal and navigate to the frontend directory:
+
+```bash
+cd frontend
+```
+
+Start the Vite development server:
+
+```bash
+npm run dev
+```
+
+Open the URL displayed in the terminal, typically:
+
+```text
+http://localhost:5173
+```
+
+The frontend communicates with the FastAPI backend to retrieve prospect information and detailed opportunity insights.
+
+---
+
+## AI Research Pipeline
+
+Mascot.ai uses a multi-stage AI workflow powered by LangGraph.
+
+### Phase 1: Market Discovery
+
+The Market Researcher Agent:
+
+- Analyzes the product catalog (`mock_products.json`).
+- Identifies relevant target industries.
+- Discovers 5 high-value real-world B2B companies.
+- Assigns AI-generated opportunity scores.
+- Retrieves relevant company images.
+- Saves the results to `prospective_leads.json`.
+
+### Phase 2: Parallel Company Research
+
+When a user opens an opportunity, five specialized research agents execute concurrently:
+
+| Agent | Research Focus |
+|-------|----------------|
+| Company Agent | Company overview, projects, and decision makers |
+| Financial Agent | Revenue, profits, CAPEX, and investments |
+| News Agent | Expansion, acquisitions, partnerships, and upcoming projects |
+| Social Agent | Customer reviews, sentiment, and public perception |
+| Procurement Agent | Tenders, contracts, and procurement activities |
+
+### Phase 3: Sales Strategy Synthesis
+
+The Sales Strategy Synthesizer combines the outputs of all five agents and generates a structured opportunity brief using Google Gemini.
+
+The generated output includes:
+
+- Personalized sales pitch strategy
+- Key selling points
+- Opportunity and competitor signals
+- Financial summary
+- Recent company news
+- Upcoming projects
+- Key decision makers
+
+The output is validated using Pydantic schemas and stored as JSON.
+
+---
+
+
+
+
+## Notes
+
+- A valid Google Gemini API key is required for AI-powered functionality.
+- Internet connectivity is required for external company research, financial data retrieval, news feeds, and image searches.
+- The product catalog (`mock_products.json`) acts as the input for identifying relevant industries and prospects.
+- Prospect discovery and detailed company research are handled by separate AI workflows.
+- Company insights are generated lazily when an opportunity is accessed.
+- Generated research is cached locally as JSON files.
+- Financial and company information retrieved from external sources should be independently verified before making business decisions.
+- Ensure that API keys and sensitive environment variables are not committed to version control.
+
+---
+
+**Mascot.ai — AI-Powered B2B Sales Intelligence**
+
+*Discover prospects. Research opportunities. Generate smarter sales strategies.*
