@@ -92,9 +92,9 @@ export default function Dashboard() {
         <div className="col-span-8 bg-surface-container-lowest rounded-xl border border-powder-sky shadow-sm overflow-hidden flex flex-col">
           <div className="px-lg py-md border-b border-powder-sky flex justify-between items-center bg-surface-container-lowest">
             <h3 className="font-headline-md text-ink-dark">Top Opportunities</h3>
-            <button className="text-primary font-body-sm font-bold flex items-center gap-xs hover:underline">
+            <Link to="/market-intelligence" className="text-primary font-body-sm font-bold flex items-center gap-xs hover:underline">
               View Full Pipeline <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
-            </button>
+            </Link>
           </div>
           <div className="flex-1 overflow-x-auto">
             <table className="w-full text-left">

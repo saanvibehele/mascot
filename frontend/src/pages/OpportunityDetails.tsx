@@ -112,7 +112,7 @@ export default function OpportunityDetails() {
                         Save Draft
                     </button>
                     <button className="px-lg py-sm bg-primary text-on-primary font-bold rounded-lg shadow-md hover:bg-primary/90 transition-all flex items-center gap-md">
-                        Submit Quotation
+                        Schedule a meeting
                         <span className="material-symbols-outlined text-[18px]">
                             send
                         </span>
